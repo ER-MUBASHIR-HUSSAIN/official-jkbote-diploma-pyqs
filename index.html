@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dceefa">
+
+<title>Official JKBOTE Diploma PYQS</title>
+
+<style>
+:root{
+  --blue:#c9e8fa;
+  --blue-dark:#83c6ed;
+  --red:#f3a0a3;
+  --green:#a8d9b4;
+  --pink:#f6c6dc;
+  --rose:#f5d8d2;
+  --butter:#f8e8a8;
+  --cream:#fff8eb;
+  --ink:#273b50;
+  --muted:#687d91;
+  --glass:rgba(255,255,255,.57);
+  --border:rgba(255,255,255,.8);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 10%,#c5e8fa 0%,transparent 40%),
+    radial-gradient(ellipse at 90% 30%,#f9d6e5 0%,transparent 38%),
+    radial-gradient(ellipse at 50% 85%,#f8e9bb 0%,transparent 40%),
+    #fff8eb;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND DECORATIONS */
+
+body:before,
+body:after{
+  content:"";
+  position:fixed;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  filter:blur(75px);
+  opacity:.4;
+  z-index:-1;
+  pointer-events:none;
+}
+
+body:before{
+  background:#9ed8f6;
+  top:15%;
+  left:-130px;
+}
+
+body:after{
+  background:#f5aeca;
+  bottom:5%;
+  right:-130px;
+}
+
+/* VIDEO BACKGROUND */
+
+.video-bg{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  opacity:.09;
+  pointer-events:none;
+}
+
+.video-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(255,248,235,.5);
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* GLASS EFFECT */
+
+.glass{
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 8px 30px rgba(75,110,140,.09);
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.73);
+  border-bottom:1px solid rgba(255,255,255,.8);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+
+.header-main{
+  max-width:1250px;
+  margin:auto;
+  padding:13px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.brand img{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid white;
+  box-shadow:0 3px 12px #799ab755;
+}
+
+.brand-name{
+  font-size:17px;
+  font-weight:800;
+  color:#345b7b;
+}
+
+.brand-name span{
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#8295a5;
+  margin-top:4px;
+}
+
+.header-badge{
+  background:#d8f1df;
+  color:#39734a;
+  font-size:10px;
+  padding:7px 11px;
+  border-radius:30px;
+  font-weight:bold;
+}
+
+/* BRANCH NAVIGATION */
+
+.branch-nav{
+  max-width:1250px;
+  margin:auto;
+  padding:0 5% 13px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.branch-nav::-webkit-scrollbar{display:none}
+
+.branch-nav a{
+  text-decoration:none;
+  white-space:nowrap;
+  padding:9px 16px;
+  border-radius:30px;
+  background:rgba(255,255,255,.67);
+  border:1px solid white;
+  color:#48637a;
+  font-size:12px;
+  font-weight:bold;
+  transition:.25s;
+}
+
+.branch-nav a:hover{
+  background:#cceafa;
+  transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+  max-width:1150px;
+  margin:35px auto 25px;
+  padding:65px 25px;
+  text-align:center;
+  border-radius:28px;
+  background:linear-gradient(
+    130deg,
+    rgba(194,230,250,.78),
+    rgba(255,255,255,.65),
+    rgba(250,218,229,.72)
+  );
+  border:1px solid white;
+  box-shadow:0 15px 45px rgba(88,135,170,.13);
+  animation:fadeUp .9s ease;
+}
+
+.hero-tag{
+  display:inline-block;
+  background:rgba(255,255,255,.75);
+  padding:9px 17px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:bold;
+  color:#527c9b;
+  letter-spacing:2px;
+}
+
+.hero h1{
+  font-size:clamp(33px,7vw,62px);
+  margin:24px 0 17px;
+  line-height:1.13;
+  color:#304d68;
+}
+
+.hero h1 span{color:#e47790}
+
+.hero p{
+  max-width:650px;
+  margin:auto;
+  line-height:1.8;
+  color:#63788b;
+  font-size:15px;
+}
+
+.hero-btn{
+  display:inline-block;
+  margin-top:27px;
+  padding:14px 24px;
+  border-radius:30px;
+  background:#7ebde2;
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+  box-shadow:0 6px 18px #7ebde255;
+  transition:.3s;
+}
+
+.hero-btn:hover{
+  transform:translateY(-4px);
+  background:#579dca;
+}
+
+/* COMMON SECTIONS */
+
+section{
+  max-width:1200px;
+  padding:45px 5%;
+  margin:auto;
+}
+
+.section-title{
+  font-size:29px;
+  text-align:center;
+  color:#365570;
+  margin-bottom:10px;
+}
+
+.section-sub{
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:27px;
+}
+
+/* SEARCH */
+
+.search-box{
+  max-width:750px;
+  margin:0 auto 25px;
+  padding:12px;
+  border-radius:17px;
+}
+
+.search-box input{
+  width:100%;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:11px;
+  outline:none;
+  background:rgba(255,255,255,.65);
+  color:#344e66;
+  font-size:15px;
+}
+
+.search-box input:focus{
+  border-color:#86c8ed;
+  box-shadow:0 0 0 3px #bfe4f755;
+}
+
+/* PAPER GRID */
+
+.paper-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+  gap:19px;
+}
+
+.paper-card{
+  padding:23px;
+  border-radius:19px;
+  background:rgba(255,255,255,.62);
+  border:1px solid white;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  box-shadow:0 7px 25px rgba(70,110,140,.09);
+  transition:.3s;
+  animation:fadeUp .5s ease;
+}
+
+.paper-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 13px 30px rgba(70,110,140,.16);
+}
+
+.paper-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+
+.pdf-icon{
+  width:45px;
+  height:45px;
+  border-radius:13px;
+  background:#ffe0df;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+
+.paper-label{
+  background:#dff3e4;
+  color:#477d54;
+  border-radius:30px;
+  font-size:10px;
+  padding:7px 10px;
+  font-weight:bold;
+}
+
+.paper-card h3{
+  font-size:17px;
+  line-height:1.5;
+  margin-bottom:12px;
+  color:#38546d;
+}
+
+.paper-info{
+  font-size:12px;
+  color:#778a9b;
+  line-height:2;
+}
+
+.download{
+  display:block;
+  text-align:center;
+  padding:12px;
+  border-radius:10px;
+  margin-top:17px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+  background:#cbe9fa;
+  color:#376582;
+  transition:.25s;
+}
+
+.download:hover{
+  background:#b4e4c3;
+  color:#386b49;
+}
+
+.no-results{
+  display:none;
+  text-align:center;
+  padding:30px;
+  color:#758a9b;
+}
+
+/* ABOUT US */
+
+.about-box{
+  max-width:800px;
+  margin:auto;
+  padding:35px 25px;
+  border-radius:25px;
+  text-align:center;
+  background:rgba(255,255,255,.62);
+  border:1px solid white;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 10px 35px rgba(70,110,140,.1);
+}
+
+.about-logo{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid white;
+  box-shadow:0 8px 25px #779cb744;
+  margin-bottom:18px;
+}
+
+.about-box h2{
+  color:#3b5c77;
+  margin-bottom:15px;
+}
+
+.about-box p{
+  max-width:650px;
+  margin:12px auto;
+  color:#6c8091;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.about-highlight{
+  display:inline-block;
+  padding:10px 20px;
+  margin-top:15px;
+  border-radius:30px;
+  background:#f9e0e8;
+  color:#a95876;
+  font-size:13px;
+  font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+  margin-top:35px;
+  padding:35px 15px;
+  text-align:center;
+  background:rgba(255,255,255,.55);
+  border-top:1px solid white;
+  color:#7a8b9b;
+  font-size:12px;
+  line-height:2;
+}
+
+footer strong{color:#557d9a}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(22px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+
+.brand img{animation:float 4s ease-in-out infinite}
+
+@media(max-width:650px){
+
+  .header-main{padding:11px 4%}
+
+  .brand-name{font-size:14px}
+
+  .brand img{
+    width:42px;
+    height:42px;
+  }
+
+  .header-badge{font-size:9px}
+
+  .hero{
+    margin:20px 12px;
+    padding:50px 18px;
+    border-radius:22px;
+  }
+
+  .hero p{font-size:13px}
+
+  section{padding:35px 5%}
+
+  .section-title{font-size:24px}
+
+  .paper-grid{
+    grid-template-columns:1fr;
+  }
+
+  .about-box{padding:28px 18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPTIONAL ANIME BACKGROUND VIDEO -->
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="assets/ninja-bg.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="header-main">
+
+    <div class="brand">
+      <img
+        src="https://ik.imagekit.io/OmniAPKlibrary/cropped_circle_image.png"
+        alt="JKBOTE PYQS logo">
+
+      <div class="brand-name">
+        OFFICIAL JKBOTE PYQS
+        <span>DIPLOMA QUESTION PAPER HUB</span>
+      </div>
+    </div>
+
+    <div class="header-badge">
+      ✦ STUDENT RESOURCE
+    </div>
+
+  </div>
+
+  <!-- BRANCH LINKS AT TOP -->
+
+  <nav class="branch-nav">
+
+    <a href="#home">🏠 Home</a>
+
+    <a href="#papers"
+       onclick="selectBranch('Electrical Engineering')">
+       ⚡ Electrical
+    </a>
+
+    <a href="#papers"
+       onclick="selectBranch('Automobile Engineering')">
+       🚗 Automobile
+    </a>
+
+    <a href="#papers"
+       onclick="selectBranch('Civil Engineering')">
+       🏗️ Civil
+    </a>
+
+    <a href="#papers"
+       onclick="selectBranch('Mechanical Engineering')">
+       ⚙️ Mechanical
+    </a>
+
+    <a href="#about">♡ About Us</a>
+
+  </nav>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+  <div class="hero-tag">
+    WELCOME TO JKBOTE DIPLOMA PYQS
+  </div>
+
+  <h1>
+    YOUR EXAMS,<br>
+    <span>YOUR SUCCESS.</span>
+  </h1>
+
+  <p>
+    Discover previous year diploma question papers
+    in one place. Search, explore and download
+    papers for Electrical, Automobile, Civil and
+    Mechanical Engineering.
+  </p>
+
+  <a href="#papers" class="hero-btn">
+    EXPLORE ALL QUESTION PAPERS →
+  </a>
+
+</div>
+
+<!-- ALL QUESTION PAPERS -->
+
+<section id="papers">
+
+  <h2 class="section-title">
+    Previous Year Question Papers
+  </h2>
+
+  <p class="section-sub">
+    All available papers in one place.
+    Search by subject, branch or examination year.
+  </p>
+
+  <div class="search-box glass">
+
+    <input
+      type="search"
+      id="search"
+      placeholder="🔍 Search subject, branch or year..."
+      oninput="filterPapers()">
+
+  </div>
+
+  <div class="paper-grid" id="paperList">
+
+    <!-- ELECTRICAL -->
+
+    <div class="paper-card"
+      data-branch="Electrical Engineering">
+
+      <div class="paper-top">
+        <div class="pdf-icon">📕</div>
+        <div class="paper-label">ELECTRICAL</div>
+      </div>
+
+      <h3>Basic Electrical Engineering</h3>
+
+      <div class="paper-info">
+        Branch: Electrical Engineering<br>
+        Semester: 1<br>
+        Year: 2025
+      </div>
+
+      <a class="download"
+        href="papers/electrical/electrical-sem1-2025.pdf"
+        download>
+        ↓ Download PDF
+      </a>
+
+    </div>
+
+    <!-- AUTOMOBILE -->
+
+    <div class="paper-card"
+      data-branch="Automobile Engineering">
+
+      <div class="paper-top">
+        <div class="pdf-icon">📕</div>
+        <div class="paper-label">AUTOMOBILE</div>
+      </div>
+
+      <h3>Automobile Engineering</h3>
+
+      <div class="paper-info">
+        Branch: Automobile Engineering<br>
+        Semester: 2<br>
+        Year: 2025
+      </div>
+
+      <a class="download"
+        href="papers/automobile/automobile-sem2-2025.pdf"
+        download>
+        ↓ Download PDF
+      </a>
+
+    </div>
+
+    <!-- CIVIL -->
+
+    <div class="paper-card"
+      data-branch="Civil Engineering">
+
+      <div class="paper-top">
+        <div class="pdf-icon">📕</div>
+        <div class="paper-label">CIVIL</div>
+      </div>
+
+      <h3>Building Materials</h3>
+
+      <div class="paper-info">
+        Branch: Civil Engineering<br>
+        Semester: 1<br>
+        Year: 2024
+      </div>
+
+      <a class="download"
+        href="papers/civil/civil-sem1-2024.pdf"
+        download>
+        ↓ Download PDF
+      </a>
+
+    </div>
+
+    <!-- MECHANICAL -->
+
+    <div class="paper-card"
+      data-branch="Mechanical Engineering">
+
+      <div class="paper-top">
+        <div class="pdf-icon">📕</div>
+        <div class="paper-label">MECHANICAL</div>
+      </div>
+
+      <h3>Engineering Mechanics</h3>
+
+      <div class="paper-info">
+        Branch: Mechanical Engineering<br>
+        Semester: 2<br>
+        Year: 2025
+      </div>
+
+      <a class="download"
+        href="papers/mechanical/mechanical-sem2-2025.pdf"
+        download>
+        ↓ Download PDF
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="no-results" id="noResults">
+    <h3>Paper not found!</h3>
+    <p>Try another subject or keyword.</p>
+  </div>
+
+</section>
+
+<!-- ABOUT US -->
+
+<section id="about">
+
+  <h2 class="section-title">About Us</h2>
+
+  <p class="section-sub">
+    Making diploma education resources easier to access.
+  </p>
+
+  <div class="about-box">
+
+    <img
+      class="about-logo"
+      src="https://ik.imagekit.io/OmniAPKlibrary/cropped_circle_image.png"
+      alt="Official JKBOTE Diploma PYQS logo">
+
+    <h2>Official JKBOTE Diploma PYQS</h2>
+
+    <p>
+      Welcome to our student-focused educational
+      platform, created to help diploma engineering
+      students access previous year question papers
+      in a simple, organized and convenient way.
+    </p>
+
+    <p>
+      Our platform brings together question papers
+      from Electrical, Automobile, Civil and
+      Mechanical Engineering branches. Students
+      can easily search for papers and download
+      available PDF resources.
+    </p>
+
+    <p>
+      Our goal is to make exam preparation easier,
+      encourage independent learning and help
+      students practice with previous examination papers.
+    </p>
+
+    <div class="about-highlight">
+      LEARN • PRACTICE • SUCCEED
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h3 style="color:#527c9b">
+    OFFICIAL JKBOTE DIPLOMA PYQS
+  </h3>
+
+  <p>Made for Diploma Engineering Students</p>
+
+  <p>
+    Developed and maintained by
+    <strong>ER.SYED~MUBASHIR</strong>
+  </p>
+
+  <p>© 2026 | Educational Student Resource Portal</p>
+
+  <p>
+    Independent educational resource.
+    Not affiliated with JKBOTE.
+  </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// BRANCH NAVIGATION
+
+function selectBranch(branch){
+
+  const cards =
+    document.querySelectorAll(".paper-card");
+
+  document.getElementById("search").value="";
+
+  let count=0;
+
+  cards.forEach(card=>{
+
+    if(card.dataset.branch===branch){
+      card.style.display="block";
+      count++;
+    }else{
+      card.style.display="none";
+    }
+
+  });
+
+  document.getElementById("noResults")
+    .style.display=count===0?"block":"none";
+
+}
+
+// SEARCH ALL PAPERS
+
+function filterPapers(){
+
+  const search =
+    document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  const cards =
+    document.querySelectorAll(".paper-card");
+
+  let visible=0;
+
+  cards.forEach(card=>{
+
+    const text =
+      (card.innerText+" "+card.dataset.branch)
+      .toLowerCase();
+
+    if(text.includes(search)){
+
+      card.style.display="block";
+      visible++;
+
+    }else{
+
+      card.style.display="none";
+
+    }
+
+  });
+
+  document.getElementById("noResults")
+    .style.display=visible===0?"block":"none";
+
+}
+
+</script>
+
+</body>
+</html>
