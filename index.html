@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#dceefa">
 
-<title>Official JKBOTE Diploma PYQS</title>
+<title>JKBOTE Diploma PYQS</title>
 
 <style>
-:root{
+:root {
   --blue:#c9e8fa;
   --blue-dark:#83c6ed;
   --red:#f3a0a3;
@@ -20,101 +20,81 @@
   --cream:#fff8eb;
   --ink:#273b50;
   --muted:#687d91;
-  --glass:rgba(255,255,255,.57);
-  --border:rgba(255,255,255,.8);
+  --glass:rgba(255,255,255,.84);
 }
 
-*{
+* {
   margin:0;
   padding:0;
   box-sizing:border-box;
 }
 
-html{scroll-behavior:smooth}
+html {
+  scroll-behavior:smooth;
+}
 
-body{
+body {
   font-family:Arial,sans-serif;
   color:var(--ink);
-  background:
-    radial-gradient(ellipse at 10% 10%,#c5e8fa 0%,transparent 40%),
-    radial-gradient(ellipse at 90% 30%,#f9d6e5 0%,transparent 38%),
-    radial-gradient(ellipse at 50% 85%,#f8e9bb 0%,transparent 40%),
-    #fff8eb;
+  background:#fff8eb;
   min-height:100vh;
   overflow-x:hidden;
 }
 
-/* BACKGROUND DECORATIONS */
+/* BACKGROUND VIDEO */
 
-body:before,
-body:after{
-  content:"";
-  position:fixed;
-  width:280px;
-  height:280px;
-  border-radius:50%;
-  filter:blur(75px);
-  opacity:.4;
-  z-index:-1;
-  pointer-events:none;
-}
-
-body:before{
-  background:#9ed8f6;
-  top:15%;
-  left:-130px;
-}
-
-body:after{
-  background:#f5aeca;
-  bottom:5%;
-  right:-130px;
-}
-
-/* VIDEO BACKGROUND */
-
-.video-bg{
+.video-bg {
   position:fixed;
   inset:0;
   width:100%;
   height:100%;
   object-fit:cover;
-  z-index:-2;
-  opacity:.09;
+  z-index:0;
+  opacity:.58;
   pointer-events:none;
 }
 
-.video-overlay{
+.video-overlay {
   position:fixed;
   inset:0;
-  background:rgba(255,248,235,.5);
-  z-index:-1;
+  background:rgba(255,248,235,.22);
+  z-index:1;
   pointer-events:none;
+}
+
+/* KEEP WEBSITE CONTENT ABOVE VIDEO */
+
+header,
+.hero,
+section,
+footer {
+  position:relative;
+  z-index:2;
 }
 
 /* GLASS EFFECT */
 
-.glass{
-  background:var(--glass);
-  border:1px solid var(--border);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  box-shadow:0 8px 30px rgba(75,110,140,.09);
+.glass {
+  background:rgba(255,255,255,.84);
+  border:1px solid rgba(255,255,255,.9);
+  backdrop-filter:blur(13px);
+  -webkit-backdrop-filter:blur(13px);
+  box-shadow:0 8px 30px rgba(40,70,100,.12);
 }
 
 /* HEADER */
 
-header{
+header {
   position:sticky;
   top:0;
   z-index:100;
-  background:rgba(255,255,255,.73);
-  border-bottom:1px solid rgba(255,255,255,.8);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
+  background:rgba(255,255,255,.88);
+  border-bottom:1px solid white;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
 
-.header-main{
+.header-main {
   max-width:1250px;
   margin:auto;
   padding:13px 5%;
@@ -124,28 +104,29 @@ header{
   gap:15px;
 }
 
-.brand{
+.brand {
   display:flex;
   align-items:center;
   gap:11px;
 }
 
-.brand img{
+.brand img {
   width:48px;
   height:48px;
   border-radius:50%;
   object-fit:cover;
   border:2px solid white;
   box-shadow:0 3px 12px #799ab755;
+  animation:float 4s ease-in-out infinite;
 }
 
-.brand-name{
+.brand-name {
   font-size:17px;
   font-weight:800;
   color:#345b7b;
 }
 
-.brand-name span{
+.brand-name span {
   display:block;
   font-size:9px;
   letter-spacing:2px;
@@ -153,7 +134,7 @@ header{
   margin-top:4px;
 }
 
-.header-badge{
+.header-badge {
   background:#d8f1df;
   color:#39734a;
   font-size:10px;
@@ -164,7 +145,7 @@ header{
 
 /* BRANCH NAVIGATION */
 
-.branch-nav{
+.branch-nav {
   max-width:1250px;
   margin:auto;
   padding:0 5% 13px;
@@ -175,14 +156,16 @@ header{
   scrollbar-width:none;
 }
 
-.branch-nav::-webkit-scrollbar{display:none}
+.branch-nav::-webkit-scrollbar {
+  display:none;
+}
 
-.branch-nav a{
+.branch-nav a {
   text-decoration:none;
   white-space:nowrap;
   padding:9px 16px;
   border-radius:30px;
-  background:rgba(255,255,255,.67);
+  background:rgba(255,255,255,.85);
   border:1px solid white;
   color:#48637a;
   font-size:12px;
@@ -190,14 +173,15 @@ header{
   transition:.25s;
 }
 
-.branch-nav a:hover{
+.branch-nav a:hover,
+.branch-nav a.active {
   background:#cceafa;
   transform:translateY(-2px);
 }
 
 /* HERO */
 
-.hero{
+.hero {
   max-width:1150px;
   margin:35px auto 25px;
   padding:65px 25px;
@@ -205,18 +189,18 @@ header{
   border-radius:28px;
   background:linear-gradient(
     130deg,
-    rgba(194,230,250,.78),
-    rgba(255,255,255,.65),
-    rgba(250,218,229,.72)
+    rgba(194,230,250,.88),
+    rgba(255,255,255,.86),
+    rgba(250,218,229,.88)
   );
   border:1px solid white;
-  box-shadow:0 15px 45px rgba(88,135,170,.13);
+  box-shadow:0 15px 45px rgba(88,135,170,.16);
   animation:fadeUp .9s ease;
 }
 
-.hero-tag{
+.hero-tag {
   display:inline-block;
-  background:rgba(255,255,255,.75);
+  background:rgba(255,255,255,.9);
   padding:9px 17px;
   border-radius:30px;
   font-size:10px;
@@ -225,24 +209,26 @@ header{
   letter-spacing:2px;
 }
 
-.hero h1{
+.hero h1 {
   font-size:clamp(33px,7vw,62px);
   margin:24px 0 17px;
   line-height:1.13;
   color:#304d68;
 }
 
-.hero h1 span{color:#e47790}
+.hero h1 span {
+  color:#e47790;
+}
 
-.hero p{
+.hero p {
   max-width:650px;
   margin:auto;
   line-height:1.8;
-  color:#63788b;
+  color:#526d83;
   font-size:15px;
 }
 
-.hero-btn{
+.hero-btn {
   display:inline-block;
   margin-top:27px;
   padding:14px 24px;
@@ -256,29 +242,30 @@ header{
   transition:.3s;
 }
 
-.hero-btn:hover{
+.hero-btn:hover {
   transform:translateY(-4px);
   background:#579dca;
 }
 
 /* COMMON SECTIONS */
 
-section{
+section {
   max-width:1200px;
   padding:45px 5%;
   margin:auto;
+  scroll-margin-top:145px;
 }
 
-.section-title{
+.section-title {
   font-size:29px;
   text-align:center;
   color:#365570;
   margin-bottom:10px;
 }
 
-.section-sub{
+.section-sub {
   text-align:center;
-  color:var(--muted);
+  color:#586f83;
   font-size:14px;
   line-height:1.7;
   margin-bottom:27px;
@@ -286,62 +273,62 @@ section{
 
 /* SEARCH */
 
-.search-box{
+.search-box {
   max-width:750px;
   margin:0 auto 25px;
   padding:12px;
   border-radius:17px;
 }
 
-.search-box input{
+.search-box input {
   width:100%;
   padding:16px;
-  border:1px solid rgba(255,255,255,.9);
+  border:1px solid #dce9f1;
   border-radius:11px;
   outline:none;
-  background:rgba(255,255,255,.65);
+  background:rgba(255,255,255,.96);
   color:#344e66;
   font-size:15px;
 }
 
-.search-box input:focus{
+.search-box input:focus {
   border-color:#86c8ed;
   box-shadow:0 0 0 3px #bfe4f755;
 }
 
 /* PAPER GRID */
 
-.paper-grid{
+.paper-grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
   gap:19px;
 }
 
-.paper-card{
+.paper-card {
   padding:23px;
   border-radius:19px;
-  background:rgba(255,255,255,.62);
+  background:rgba(255,255,255,.90);
   border:1px solid white;
-  backdrop-filter:blur(15px);
-  -webkit-backdrop-filter:blur(15px);
-  box-shadow:0 7px 25px rgba(70,110,140,.09);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 7px 25px rgba(40,70,100,.13);
   transition:.3s;
   animation:fadeUp .5s ease;
 }
 
-.paper-card:hover{
+.paper-card:hover {
   transform:translateY(-6px);
-  box-shadow:0 13px 30px rgba(70,110,140,.16);
+  box-shadow:0 13px 30px rgba(40,70,100,.2);
 }
 
-.paper-top{
+.paper-top {
   display:flex;
   justify-content:space-between;
   align-items:center;
   margin-bottom:17px;
 }
 
-.pdf-icon{
+.pdf-icon {
   width:45px;
   height:45px;
   border-radius:13px;
@@ -351,7 +338,7 @@ section{
   font-size:23px;
 }
 
-.paper-label{
+.paper-label {
   background:#dff3e4;
   color:#477d54;
   border-radius:30px;
@@ -360,20 +347,23 @@ section{
   font-weight:bold;
 }
 
-.paper-card h3{
+.paper-card h3 {
   font-size:17px;
   line-height:1.5;
   margin-bottom:12px;
   color:#38546d;
+  text-transform:capitalize;
+  overflow-wrap:anywhere;
 }
 
-.paper-info{
+.paper-info {
   font-size:12px;
-  color:#778a9b;
+  color:#62798c;
   line-height:2;
+  overflow-wrap:anywhere;
 }
 
-.download{
+.download {
   display:block;
   text-align:center;
   padding:12px;
@@ -387,34 +377,50 @@ section{
   transition:.25s;
 }
 
-.download:hover{
+.download:hover {
   background:#b4e4c3;
   color:#386b49;
 }
 
-.no-results{
-  display:none;
+/* LOADING AND EMPTY STATES */
+
+.status-message {
   text-align:center;
-  padding:30px;
-  color:#758a9b;
+  padding:35px 20px;
+  color:#526d83;
+  background:rgba(255,255,255,.88);
+  border:1px solid white;
+  border-radius:18px;
+  line-height:1.8;
+  grid-column:1/-1;
+}
+
+.status-message strong {
+  display:block;
+  color:#365570;
+  margin-bottom:7px;
+}
+
+.status-message a {
+  color:#287eb1;
 }
 
 /* ABOUT US */
 
-.about-box{
+.about-box {
   max-width:800px;
   margin:auto;
   padding:35px 25px;
   border-radius:25px;
   text-align:center;
-  background:rgba(255,255,255,.62);
+  background:rgba(255,255,255,.88);
   border:1px solid white;
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  box-shadow:0 10px 35px rgba(70,110,140,.1);
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  box-shadow:0 10px 35px rgba(40,70,100,.13);
 }
 
-.about-logo{
+.about-logo {
   width:110px;
   height:110px;
   border-radius:50%;
@@ -424,20 +430,20 @@ section{
   margin-bottom:18px;
 }
 
-.about-box h2{
+.about-box h2 {
   color:#3b5c77;
   margin-bottom:15px;
 }
 
-.about-box p{
+.about-box p {
   max-width:650px;
   margin:12px auto;
-  color:#6c8091;
+  color:#586f83;
   font-size:14px;
   line-height:1.9;
 }
 
-.about-highlight{
+.about-highlight {
   display:inline-block;
   padding:10px 20px;
   margin-top:15px;
@@ -450,73 +456,93 @@ section{
 
 /* FOOTER */
 
-footer{
+footer {
   margin-top:35px;
   padding:35px 15px;
   text-align:center;
-  background:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.88);
   border-top:1px solid white;
-  color:#7a8b9b;
+  color:#62798c;
   font-size:12px;
   line-height:2;
 }
 
-footer strong{color:#557d9a}
+footer strong {
+  color:#557d9a;
+}
 
-/* ANIMATION */
+/* ANIMATIONS */
 
-@keyframes fadeUp{
-  from{
+@keyframes fadeUp {
+  from {
     opacity:0;
     transform:translateY(22px);
   }
-  to{
+  to {
     opacity:1;
     transform:translateY(0);
   }
 }
 
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-7px)}
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-7px)}
 }
 
-.brand img{animation:float 4s ease-in-out infinite}
+/* MOBILE */
 
-@media(max-width:650px){
+@media(max-width:650px) {
 
-  .header-main{padding:11px 4%}
+  .header-main {
+    padding:11px 4%;
+  }
 
-  .brand-name{font-size:14px}
+  .brand-name {
+    font-size:14px;
+  }
 
-  .brand img{
+  .brand img {
     width:42px;
     height:42px;
   }
 
-  .header-badge{font-size:9px}
+  .header-badge {
+    font-size:9px;
+  }
 
-  .hero{
+  .hero {
     margin:20px 12px;
     padding:50px 18px;
     border-radius:22px;
   }
 
-  .hero p{font-size:13px}
+  .hero p {
+    font-size:13px;
+  }
 
-  section{padding:35px 5%}
+  section {
+    padding:35px 5%;
+  }
 
-  .section-title{font-size:24px}
+  .section-title {
+    font-size:24px;
+  }
 
-  .paper-grid{
+  .paper-grid {
     grid-template-columns:1fr;
   }
 
-  .about-box{padding:28px 18px}
+  .about-box {
+    padding:28px 18px;
+  }
+
+  .video-bg {
+    opacity:.48;
+  }
 }
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
     animation:none!important;
     scroll-behavior:auto!important;
     transition:none!important;
@@ -527,7 +553,7 @@ footer strong{color:#557d9a}
 
 <body>
 
-<!-- OPTIONAL ANIME BACKGROUND VIDEO -->
+<!-- BACKGROUND VIDEO -->
 <video class="video-bg" autoplay muted loop playsinline>
   <source src="assets/ninja-bg.mp4" type="video/mp4">
 </video>
@@ -557,31 +583,17 @@ footer strong{color:#557d9a}
 
   </div>
 
-  <!-- BRANCH LINKS AT TOP -->
-
   <nav class="branch-nav">
 
-    <a href="#home">🏠 Home</a>
+    <a href="#home" class="active" onclick="selectBranch('all',this)">🏠 Home</a>
 
- <a href="papers/electrical/basic-electrical-2024.pdf"
-   target="_blank">
-   Download PDF
- </a>
+    <a href="#papers" onclick="selectBranch('electrical',this)">⚡ Electrical</a>
 
-    <a href="#papers"
-       onclick="selectBranch('Automobile Engineering')">
-       🚗 Automobile
-    </a>
+    <a href="#papers" onclick="selectBranch('automobile',this)">🚗 Automobile</a>
 
-    <a href="#papers"
-       onclick="selectBranch('Civil Engineering')">
-       🏗️ Civil
-    </a>
+    <a href="#papers" onclick="selectBranch('civil',this)">🏗️ Civil</a>
 
-    <a href="#papers"
-       onclick="selectBranch('Mechanical Engineering')">
-       ⚙️ Mechanical
-    </a>
+    <a href="#papers" onclick="selectBranch('mechanical',this)">⚙️ Mechanical</a>
 
     <a href="#about">♡ About Us</a>
 
@@ -615,7 +627,7 @@ footer strong{color:#557d9a}
 
 </div>
 
-<!-- ALL QUESTION PAPERS -->
+<!-- QUESTION PAPERS -->
 
 <section id="papers">
 
@@ -624,8 +636,8 @@ footer strong{color:#557d9a}
   </h2>
 
   <p class="section-sub">
-    All available papers in one place.
-    Search by subject, branch or examination year.
+    Only uploaded PDF papers are displayed here.
+    Search by subject, branch or filename.
   </p>
 
   <div class="search-box glass">
@@ -640,115 +652,11 @@ footer strong{color:#557d9a}
 
   <div class="paper-grid" id="paperList">
 
-    <!-- ELECTRICAL -->
-
-    <div class="paper-card"
-      data-branch="Electrical Engineering">
-
-      <div class="paper-top">
-        <div class="pdf-icon">📕</div>
-        <div class="paper-label">ELECTRICAL</div>
-      </div>
-
-      <h3>Basic Electrical Engineering</h3>
-
-      <div class="paper-info">
-        Branch: Electrical Engineering<br>
-        Semester: 1<br>
-        Year: 2024
-      </div>
-
-      <a class="download"
-        href="papers/electrical/electrical-sem1-2024.pdf"
-        download>
-        ↓ Download PDF
-      </a>
-
+    <div class="status-message">
+      <strong>Loading question papers...</strong>
+      Please wait while we check the uploaded PDFs.
     </div>
 
-    <!-- AUTOMOBILE -->
-
-    <div class="paper-card"
-      data-branch="Automobile Engineering">
-
-      <div class="paper-top">
-        <div class="pdf-icon">📕</div>
-        <div class="paper-label">AUTOMOBILE</div>
-      </div>
-
-      <h3>Automobile Engineering</h3>
-
-      <div class="paper-info">
-        Branch: Automobile Engineering<br>
-        Semester: 2<br>
-        Year: 2025
-      </div>
-
-      <a class="download"
-        href="papers/automobile/automobile-sem2-2025.pdf"
-        download>
-        ↓ Download PDF
-      </a>
-
-    </div>
-
-    <!-- CIVIL -->
-
-    <div class="paper-card"
-      data-branch="Civil Engineering">
-
-      <div class="paper-top">
-        <div class="pdf-icon">📕</div>
-        <div class="paper-label">CIVIL</div>
-      </div>
-
-      <h3>Building Materials</h3>
-
-      <div class="paper-info">
-        Branch: Civil Engineering<br>
-        Semester: 1<br>
-        Year: 2024
-      </div>
-
-      <a class="download"
-        href="papers/civil/civil-sem1-2024.pdf"
-        download>
-        ↓ Download PDF
-      </a>
-
-    </div>
-
-    <!-- MECHANICAL -->
-
-    <div class="paper-card"
-      data-branch="Mechanical Engineering">
-
-      <div class="paper-top">
-        <div class="pdf-icon">📕</div>
-        <div class="paper-label">MECHANICAL</div>
-      </div>
-
-      <h3>Engineering Mechanics</h3>
-
-      <div class="paper-info">
-        Branch: Mechanical Engineering<br>
-        Semester: 2<br>
-        Year: 2025
-      </div>
-
-      <a class="download"
-        href="papers/mechanical/mechanical-sem2-2025.pdf"
-        download>
-        ↓ Download PDF
-      </a>
-
-    </div>
-
-  </div>
-
-  <div class="no-results" id="noResults">
-    <h3>Paper not found!</h3>
-    <p>Try another subject or keyword.</p>
   </div>
 
 </section>
@@ -768,9 +676,9 @@ footer strong{color:#557d9a}
     <img
       class="about-logo"
       src="https://ik.imagekit.io/OmniAPKlibrary/cropped_circle_image.png"
-      alt="Official JKBOTE Diploma PYQS logo">
+      alt="JKBOTE Diploma PYQS logo">
 
-    <h2>Official JKBOTE Diploma PYQS</h2>
+    <h2>JKBOTE Diploma PYQS</h2>
 
     <p>
       Welcome to our student-focused educational
@@ -783,8 +691,8 @@ footer strong{color:#557d9a}
       Our platform brings together question papers
       from Electrical, Automobile, Civil and
       Mechanical Engineering branches. Students
-      can easily search for papers and download
-      available PDF resources.
+      can search for papers and download available
+      PDF resources.
     </p>
 
     <p>
@@ -806,7 +714,7 @@ footer strong{color:#557d9a}
 <footer>
 
   <h3 style="color:#527c9b">
-    OFFICIAL JKBOTE DIPLOMA PYQS
+    JKBOTE DIPLOMA PYQS
   </h3>
 
   <p>Made for Diploma Engineering Students</p>
@@ -825,73 +733,218 @@ footer strong{color:#557d9a}
 
 </footer>
 
-<!-- JAVASCRIPT -->
+<!-- AUTOMATIC PDF LOADER -->
 
 <script>
 
-// BRANCH NAVIGATION
+const repoOwner = "ER-MUBASHIR-HUSSAIN";
+const repoName = "official-jkbote-diploma-pyqs";
+const branchName = "main";
 
-function selectBranch(branch){
+const branchLabels = {
+  electrical: "Electrical Engineering",
+  automobile: "Automobile Engineering",
+  civil: "Civil Engineering",
+  mechanical: "Mechanical Engineering"
+};
 
-  const cards =
-    document.querySelectorAll(".paper-card");
+let uploadedPapers = [];
+let selectedBranch = "all";
 
-  document.getElementById("search").value="";
+const paperList = document.getElementById("paperList");
 
-  let count=0;
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
-  cards.forEach(card=>{
+function getPDFUrl(path) {
+  return "https://raw.githubusercontent.com/" +
+    repoOwner + "/" +
+    repoName + "/" +
+    branchName + "/" +
+    path.split("/").map(encodeURIComponent).join("/");
+}
 
-    if(card.dataset.branch===branch){
-      card.style.display="block";
-      count++;
-    }else{
-      card.style.display="none";
+/* LOAD REAL PDF FILES FROM GITHUB */
+
+async function loadPapers() {
+
+  paperList.innerHTML = `
+    <div class="status-message">
+      <strong>Loading question papers...</strong>
+      Checking your GitHub repository.
+    </div>
+  `;
+
+  try {
+
+    const apiURL =
+      `https://api.github.com/repos/${repoOwner}/${repoName}/git/trees/${branchName}?recursive=1`;
+
+    const response = await fetch(apiURL);
+
+    if (!response.ok) {
+      throw new Error("GitHub repository could not be reached.");
     }
 
-  });
+    const data = await response.json();
 
-  document.getElementById("noResults")
-    .style.display=count===0?"block":"none";
+    if (data.truncated) {
+      throw new Error("The repository file list is too large to load completely.");
+    }
+
+    uploadedPapers = data.tree.filter(file => {
+
+      if (file.type !== "blob") return false;
+
+      const path = file.path.toLowerCase();
+
+      return (
+        path.startsWith("papers/") &&
+        path.endsWith(".pdf") &&
+        path.split("/").length >= 3
+      );
+
+    });
+
+    showPapers();
+
+  } catch (error) {
+
+    paperList.innerHTML = `
+      <div class="status-message">
+        <strong>Unable to load question papers.</strong>
+        Please check your internet connection and try again.
+        <br>
+        <button onclick="loadPapers()"
+          style="margin-top:12px;padding:10px 20px;border:0;border-radius:10px;background:#cbe9fa;color:#376582;font-weight:bold;">
+          Try Again
+        </button>
+      </div>
+    `;
+
+  }
 
 }
 
-// SEARCH ALL PAPERS
+/* DISPLAY PAPERS */
 
-function filterPapers(){
+function showPapers() {
 
-  const search =
-    document.getElementById("search")
-    .value.toLowerCase().trim();
+  const searchInput = document.getElementById("search");
+  const query = searchInput.value.toLowerCase().trim();
 
-  const cards =
-    document.querySelectorAll(".paper-card");
+  const filtered = uploadedPapers.filter(file => {
 
-  let visible=0;
+    const parts = file.path.split("/");
+    const folder = (parts[1] || "").toLowerCase();
 
-  cards.forEach(card=>{
+    const branchMatch =
+      selectedBranch === "all" ||
+      folder === selectedBranch;
 
-    const text =
-      (card.innerText+" "+card.dataset.branch)
-      .toLowerCase();
+    const searchMatch =
+      file.path.toLowerCase().includes(query);
 
-    if(text.includes(search)){
-
-      card.style.display="block";
-      visible++;
-
-    }else{
-
-      card.style.display="none";
-
-    }
+    return branchMatch && searchMatch;
 
   });
 
-  document.getElementById("noResults")
-    .style.display=visible===0?"block":"none";
+  if (filtered.length === 0) {
+
+    let message = "No uploaded PDF question papers found.";
+
+    if (uploadedPapers.length === 0) {
+      message = "No PDFs have been uploaded yet. Upload your first PDF to the papers folder on GitHub.";
+    } else if (query) {
+      message = "No papers match your search. Try another keyword.";
+    } else if (selectedBranch !== "all") {
+      message = "No PDFs uploaded for this branch yet.";
+    }
+
+    paperList.innerHTML = `
+      <div class="status-message">
+        <strong>No question papers found!</strong>
+        ${escapeHTML(message)}
+      </div>
+    `;
+
+    return;
+  }
+
+  paperList.innerHTML = filtered.map(file => {
+
+    const parts = file.path.split("/");
+    const folder = (parts[1] || "").toLowerCase();
+    const filename = parts.slice(2).join("/");
+    const title = filename.replace(/\.pdf$/i, "").replace(/[-_]/g, " ");
+
+    const branch = branchLabels[folder] || folder;
+    const url = getPDFUrl(file.path);
+
+    return `
+      <div class="paper-card">
+
+        <div class="paper-top">
+          <div class="pdf-icon">📕</div>
+          <div class="paper-label">${escapeHTML(folder.toUpperCase())}</div>
+        </div>
+
+        <h3>${escapeHTML(title)}</h3>
+
+        <div class="paper-info">
+          Branch: ${escapeHTML(branch)}<br>
+          File: ${escapeHTML(filename)}
+        </div>
+
+        <a class="download"
+           href="${escapeHTML(url)}"
+           target="_blank"
+           rel="noopener">
+          ↓ Open / Download PDF
+        </a>
+
+      </div>
+    `;
+
+  }).join("");
 
 }
+
+/* BRANCH NAVIGATION */
+
+function selectBranch(branch, element) {
+
+  selectedBranch = branch;
+
+  document.querySelectorAll(".branch-nav a")
+    .forEach(link => link.classList.remove("active"));
+
+  if (element) {
+    element.classList.add("active");
+  }
+
+  document.getElementById("search").value = "";
+
+  showPapers();
+
+}
+
+/* SEARCH */
+
+function filterPapers() {
+  showPapers();
+}
+
+/* START */
+
+loadPapers();
 
 </script>
 
